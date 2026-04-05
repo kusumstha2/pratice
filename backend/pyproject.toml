@@ -1,0 +1,22 @@
+[project]
+name = "e-commerce-final"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Kusum",email = "intern.26winter.shrestha.kusum@clco.net"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "django (>=6.0.3,<7.0.0)",
+    "djangorestframework (>=3.17.1,<4.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)",
+    "django-cors-headers (>=4.9.0,<5.0.0)",
+    "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
+    "pyjwt (==2.12.1)",
+    "psycopg2-binary (>=2.9.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

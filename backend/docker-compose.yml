@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./
+      dockerfile: docker/dockerfile
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      TZ: Asia/Kathmandu
+      PYTHONUNBUFFERED: 1
+      DEBUG: 1
+      SERVER_TYPE: LOCAL
+      DJANGO_SETTINGS_MODULE: config.settings
+    env_file:
+      - ./.env
+    container_name: ecommerce_backend
+
+  db:
+    image: postgis/postgis:14-3.3
+    container_name: ecommerce_db
+    environment:
+      POSTGRES_DB: ecommercedb
+      POSTGRES_USER: ecommerceadmin
+      POSTGRES_PASSWORD: Admin@1234
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
